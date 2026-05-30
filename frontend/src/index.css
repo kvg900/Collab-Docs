@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global resets & base ─────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-800 font-sans;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-amber-200 text-ink-900;
+  }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-ink-100; }
+::-webkit-scrollbar-thumb { @apply bg-ink-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-ink-400; }
+
+/* ── Tiptap Editor ────────────────────────────────────────────────────────── */
+.tiptap-editor {
+  @apply font-serif text-ink-800 leading-relaxed;
+  min-height: 600px;
+  outline: none;
+  padding: 3rem 4rem;
+}
+
+.tiptap-editor p { @apply mb-4 text-[17px]; }
+.tiptap-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply text-ink-300 pointer-events-none float-left h-0;
+}
+
+.tiptap-editor h1 {
+  @apply font-serif text-4xl font-semibold text-ink-900 mt-8 mb-4 leading-tight;
+}
+.tiptap-editor h2 {
+  @apply font-serif text-3xl font-semibold text-ink-900 mt-6 mb-3 leading-tight;
+}
+.tiptap-editor h3 {
+  @apply font-serif text-2xl font-medium text-ink-800 mt-5 mb-2;
+}
+.tiptap-editor h4, .tiptap-editor h5, .tiptap-editor h6 {
+  @apply font-sans text-xl font-semibold text-ink-800 mt-4 mb-2;
+}
+
+.tiptap-editor ul { @apply list-disc pl-6 mb-4 space-y-1; }
+.tiptap-editor ol { @apply list-decimal pl-6 mb-4 space-y-1; }
+.tiptap-editor li { @apply text-[17px]; }
+
+.tiptap-editor blockquote {
+  @apply border-l-4 border-amber-400 pl-4 italic text-ink-600 my-4;
+}
+
+.tiptap-editor code {
+  @apply font-mono bg-ink-100 text-amber-700 px-1.5 py-0.5 rounded text-sm;
+}
+
+.tiptap-editor pre {
+  @apply font-mono bg-ink-900 text-ink-100 p-4 rounded-lg overflow-x-auto my-4 text-sm;
+}
+.tiptap-editor pre code { @apply bg-transparent text-inherit p-0; }
+
+.tiptap-editor a { @apply text-sage-600 underline underline-offset-2 hover:text-sage-700; }
+
+.tiptap-editor strong { @apply font-semibold text-ink-900; }
+.tiptap-editor em { @apply italic; }
+
+.tiptap-editor hr {
+  @apply border-ink-200 my-8;
+}
+
+/* ── Collaboration cursor styles ──────────────────────────────────────────── */
+.collaboration-cursor__caret {
+  border-left: 2px solid;
+  border-right: 2px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-cursor__label {
+  border-radius: 3px 3px 3px 0;
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  left: -1px;
+  line-height: normal;
+  padding: 1px 4px;
+  position: absolute;
+  top: -1.4em;
+  user-select: none;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Comment marks ────────────────────────────────────────────────────────── */
+.comment-mark {
+  background-color: rgba(251, 191, 36, 0.3);
+  border-bottom: 2px solid #F59E0B;
+  cursor: pointer;
+}
+.comment-mark:hover {
+  background-color: rgba(251, 191, 36, 0.5);
+}
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in    { animation: fadeIn 0.2s ease forwards; }
+.animate-slide-in   { animation: slideIn 0.2s ease forwards; }
+.animate-scale-in   { animation: scaleIn 0.15s ease forwards; }
+
+/* ── Toolbar ──────────────────────────────────────────────────────────────── */
+.toolbar-btn {
+  @apply p-1.5 rounded hover:bg-ink-100 transition-colors text-ink-600 hover:text-ink-900;
+}
+.toolbar-btn.active {
+  @apply bg-amber-100 text-amber-700;
+}
+.toolbar-divider {
+  @apply w-px h-5 bg-ink-200 mx-1;
+}
