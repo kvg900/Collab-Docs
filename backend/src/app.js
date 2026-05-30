@@ -10,6 +10,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 const rateLimit = require("express-rate-limit");
+const fs = require("fs");
 const path = require("path");
 
 const authRoutes = require("./routes/auth.routes");
@@ -29,12 +30,18 @@ const app = express();
 // ── Security middleware ────────────────────────────────────────────────────────
 app.use(helmet());
 const ALLOWED_ORIGINS = [
-  process.env.FRONTEND_URL || "http://localhost:3000",
-  "http://localhost:3000",
-  "http://localhost:3001",
-  "http://127.0.0.1:3000",
-  "http://127.0.0.1:3001",
+  process.env.FRONTEND_URL, // This will be Vercel URL in production
 ];
+
+// Fallback for local development if FRONTEND_URL isn't explicitly set in your local .env
+if (process.env.NODE_ENV !== "production") {
+  ALLOWED_ORIGINS.push(
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001",
+  );
+}
 
 app.use(
   cors({
@@ -78,7 +85,15 @@ app.use(
 );
 
 // Serve uploaded files statically (protected in production via signed URLs)
-app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
+const uploadDir = path.join(__dirname, "../uploads");
+
+// Automatically create the directory if it's missing on the cloud server
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+// Now this line will never throw an error
+app.use("/uploads", express.static(uploadDir));
 
 // ── Health check ───────────────────────────────────────────────────────────────
 app.get("/health", (req, res) =>
