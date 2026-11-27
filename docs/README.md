@@ -2,8 +2,12 @@
 
 > A full-stack MERN application for real-time multi-user document editing, built on a microservices-inspired architecture with Yjs + WebSocket collaboration.
 
-## link-https://collab-docs-client.onrender.com
+### link-https://collab-docs-client.onrender.com
 ---
+### video demo - 
+
+https://github.com/user-attachments/assets/337febf4-3630-458b-960a-b2ae74167e7d
+https://github.com/user-attachments/assets/cd9ee5ec-9866-49bd-83a8-f2e47b2eb6c6
 
 ## Table of Contents
 
