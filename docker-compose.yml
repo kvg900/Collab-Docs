@@ -29,8 +29,8 @@ services:
       mongo:
         condition: service_healthy
     ports:
-      - "5000:5000"   # REST API
-      - "5001:5001"   # WebSocket
+      - "5000:5000" # REST API
+      - "5001:5001" # WebSocket
     environment:
       NODE_ENV: development
       PORT: 5000
@@ -59,7 +59,7 @@ services:
       VITE_API_URL: http://localhost:5000
       VITE_WS_URL: ws://localhost:5001
     volumes:
-      - ./frontend/src:/app/src   # Hot-module replacement
+      - ./frontend/src:/app/src # Hot-module replacement
 
 volumes:
   mongo_data:

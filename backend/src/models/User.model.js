@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, "Name is required"],
+      required: [true, "Name is required"], // this is the validation error message alongside it
       trim: true,
       maxlength: [100, "Name cannot exceed 100 characters"],
     },
@@ -39,8 +39,16 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: () => {
         const colors = [
-          "#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FFEAA7",
-          "#DDA0DD", "#98D8C8", "#F7DC6F", "#BB8FCE", "#85C1E9",
+          "#FF6B6B",
+          "#4ECDC4",
+          "#45B7D1",
+          "#96CEB4",
+          "#FFEAA7",
+          "#DDA0DD",
+          "#98D8C8",
+          "#F7DC6F",
+          "#BB8FCE",
+          "#85C1E9",
         ];
         return colors[Math.floor(Math.random() * colors.length)];
       },
@@ -49,7 +57,7 @@ const userSchema = new mongoose.Schema(
     isActive: { type: Boolean, default: true },
     lastLogin: { type: Date, default: null },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // ── Hooks ──────────────────────────────────────────────────────────────────────

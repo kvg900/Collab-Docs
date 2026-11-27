@@ -17,6 +17,8 @@ async function createRoom(req, res, next) {
       name: name.trim(),
       description: description?.trim() || "",
       isPublic: Boolean(isPublic),
+      // Authentication middleware sets req.user after validating the auth token,
+      // typically sent in the Authorization header; it is not part of req.body.
       owner: req.user.sub,
     });
 

@@ -27,6 +27,8 @@ const logger = require("./config/logger");
 
 const app = express();
 
+app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS) || 0);
+
 // ── Security middleware ────────────────────────────────────────────────────────
 app.use(helmet());
 const ALLOWED_ORIGINS = [
@@ -56,6 +58,9 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
+
+// Health check reachable through nginx/CloudFront (only /api/* is routed there)
+app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 // ── Rate limiting ──────────────────────────────────────────────────────────────
 const limiter = rateLimit({
